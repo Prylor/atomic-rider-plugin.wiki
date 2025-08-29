@@ -2,6 +2,16 @@
 
 Welcome to the Atomic Plugin documentation for JetBrains Rider!
 
+## 🎉 Latest Release: v0.1.5
+
+**New UI Features:**
+- 📊 **Editor Notification Panel** - Visual generation controls at the top of .atomic files
+- 🔘 **Generate/Regenerate Buttons** - One-click code generation
+- 📂 **Quick File Actions** - Open or delete generated files directly
+- ℹ️ **Status Information** - Clear auto-generation status display
+
+[View full changelog →](https://github.com/Prylor/atomic-rider-plugin/releases)
+
 ## 📚 Documentation
 
 ### Getting Started
@@ -66,7 +76,7 @@ The Atomic Framework revolutionizes game development by:
 ## 🎯 Use Cases
 
 Perfect for:
-- Game development with ECS architectures
+- Game development with Atomic Framework
 - Unity projects using entity systems
 - High-performance C# applications
 - Code generation for repetitive patterns
@@ -74,17 +84,17 @@ Perfect for:
 ## 📝 Example
 
 ```atomic
-entityType: "Entity"
-namespace: "Game.Components"
-className: "EntityExtensions"
+namespace: Game.Components
+className: EntityExtensions
+entityType: IEntity
 
 tags:
-    Player
-    Enemy
+  - Player
+  - Enemy
 
 values:
-    Health: int
-    Position: Vector3
+  - Health: int
+  - Position: Vector3
 ```
 
 Generates methods like:
@@ -104,4 +114,4 @@ This project is licensed under the MIT License.
 
 ---
 
-**Version**: 0.1.0 | **Author**: Iaroslav Sarchuk | **Compatibility**: Rider 2025.1+
+**Version**: 0.1.5 | **Author**: Iaroslav Sarchuk | **Compatibility**: Rider 2025.1+

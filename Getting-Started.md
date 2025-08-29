@@ -26,34 +26,47 @@ This guide will help you create your first `.atomic` file and generate extension
 Here's a minimal example to get started:
 
 ```atomic
-entityType: "Entity"
-namespace: "MyGame.Components"
-className: "EntityExtensions"
+namespace: MyGame.Components
+className: EntityExtensions
+entityType: IEntity
 
 tags:
-    Player
+  - Player
 
 values:
-    Health: int
+  - Health: int
 ```
 
 ### Required Fields
 
 | Field | Description | Example |
 |-------|-------------|---------|
-| `entityType` | The base type for your entities | `Entity`, `GameObject` |
 | `namespace` | C# namespace for generated code | `MyGame.Components` |
 | `className` | Name of the generated static class | `EntityExtensions` |
+| `entityType` | The base type for your entities | `IEntity`, `GameObject` |
 
 ## Step 3: Generate the Code
 
+### 🆕 Editor Notification Panel (v0.1.5+)
+When you open an `.atomic` file, you'll see a notification panel at the top with helpful actions:
+
+- **First-time generation**: Shows "Generate API" button
+- **Existing file**: Shows "Regenerate API" button
+- **Quick actions**: "Open Generated File" and "Delete Generated File" buttons
+- **Status info**: Displays auto-generation status
+
 ### Manual Generation
 1. Open your `.atomic` file
-2. Press **Ctrl+Shift+G**
+2. Use one of these methods:
+   - Click the **"Generate API"** button in the notification panel
+   - Press **Ctrl+Shift+G**
+   - Right-click and select **Generate Entity API**
 3. Check the notification for success/errors
 
 ### Automatic Generation
-If enabled in settings, code regenerates automatically when you save the file.
+- **Important**: Auto-generation only works after the first manual generation
+- If enabled in settings, code regenerates automatically when you save the file
+- The notification panel shows when auto-generation is active
 
 ## Step 4: Use the Generated Code
 
@@ -86,31 +99,31 @@ public class GameLogic
 ### Input: `Components.atomic`
 
 ```atomic
-header: "Auto-generated Entity Components"
-entityType: "Entity"
-namespace: "Game.ECS"
-className: "EntityComponents"
-directory: "Generated"
+namespace: Game.Components
+className: EntityExtensions
+entityType: IEntity
+directory: Generated
 aggressiveInlining: true
 
 imports:
-    System
-    UnityEngine
-    System.Collections.Generic
+  - System
+  - UnityEngine
+  - System.Collections.Generic
+  - Atomic.Entities
 
 tags:
-    Player
-    Enemy
-    Projectile
-    Pickup
+  - Player
+  - Enemy
+  - Projectile
+  - Pickup
 
 values:
-    Health: int
-    Position: Vector3
-    Velocity: Vector3
-    Damage: float
-    Name: string
-    Inventory: List<Item>
+  - Health: int
+  - Position: Vector3
+  - Velocity: Vector3
+  - Damage: float
+  - Name: string
+  - Inventory: List<Item>
 ```
 
 ### Generated Methods

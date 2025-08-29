@@ -15,6 +15,22 @@ Access via: `File` → `Settings` → `Tools` → `Atomic Plugin`
 | **Delete old files on directory change** | `true` | Remove old generated files when output directory changes |
 | **Debounce delay (ms)** | `500` | Delay before auto-generation triggers |
 
+### 🆕 Editor UI Features (v0.1.5+)
+
+#### Editor Notification Panel
+When you open an `.atomic` file, a notification panel appears at the top with:
+
+- **Generate API Button**: For first-time generation
+- **Regenerate API Button**: For existing generated files
+- **Open Generated File**: Quick navigation to generated code
+- **Delete Generated File**: Safe deletion with confirmation
+- **Status Information**: Shows auto-generation state
+
+#### Visual Feedback
+- **Error State**: Red panel when validation errors exist
+- **Info State**: Blue panel showing generation options
+- **Clear Messages**: Explains current state and available actions
+
 ### Settings Explained
 
 #### Auto-generate Enabled
@@ -46,16 +62,13 @@ These must be present in every .atomic file:
 
 ```atomic
 entityType: Entity        # The base type for entities
-namespace: Game.ECS      # Target namespace
-className: Components    # Generated class name
+namespace: Game.Components      # Target namespace
+className: EntityExtensions    # Generated class name
 ```
 
 ### Optional Properties
 
 ```atomic
-# File header
-header: "Custom header text"
-
 # Output location
 directory: "Generated"
 solution: "MyGame.sln"
@@ -64,6 +77,8 @@ solution: "MyGame.sln"
 aggressiveInlining: true
 unsafe: false
 ```
+
+**Note:** The `header` property was removed in v0.1.4. Generated files now include a standard auto-generated header automatically.
 
 ## Project Structure
 
@@ -207,10 +222,10 @@ values:
 Create `Release.atomic`:
 
 ```atomic
-entityType: Entity
 namespace: Game
 className: Components
-directory: "Generated/Release"
+entityType: IEntity
+directory: Generated/Release
 aggressiveInlining: true
 unsafe: true
 
@@ -222,53 +237,57 @@ unsafe: true
 ### Minimal Configuration
 
 ```atomic
-entityType: Entity
 namespace: Game
 className: Components
+entityType: IEntity
 
 values:
-    Health: int
+  - Health: int
 ```
 
 ### Standard Game Configuration
 
 ```atomic
-header: "Auto-generated - Do not edit"
-entityType: GameObject
 namespace: MyGame.Components
 className: GameComponents
-directory: "Generated"
+entityType: GameObject
+directory: Generated
 aggressiveInlining: true
 
 imports:
-    System
-    UnityEngine
-    System.Collections.Generic
+  - System
+  - UnityEngine
+  - System.Collections.Generic
+  - Atomic.Entities
 
 tags:
-    Player
-    Enemy
-    Interactable
+  - Player
+  - Enemy
+  - Interactable
 
 values:
-    Health: int
-    Position: Vector3
-    Name: string
+  - Health: int
+  - Position: Vector3
+  - Name: string
 ```
 
 ### High-Performance Configuration
 
 ```atomic
-entityType: Entity
-namespace: Game.ECS
+namespace: Game.Components
 className: FastComponents
+entityType: IEntity
 aggressiveInlining: true
 unsafe: true
 
+imports:
+  - Atomic.Entities
+  - UnityEngine
+
 values:
-    Position: Vector3
-    Velocity: Vector3
-    # Use ref returns for hot paths
+  - Position: Vector3
+  - Velocity: Vector3
+  # Use ref returns for hot paths
 ```
 
 ## Validation Configuration

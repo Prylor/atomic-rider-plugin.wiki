@@ -50,6 +50,21 @@ Rider will notify you of updates. To update:
 
 ## Usage Questions
 
+### How do I generate code from my .atomic file? (v0.1.5+)
+
+The new editor notification panel makes generation easy:
+- **First time**: Click the "Generate API" button in the notification panel
+- **Regenerate**: Click "Regenerate API" when file already exists
+- **Keyboard shortcut**: Press `Ctrl+Shift+G`
+- **Quick actions**: Use "Open Generated File" or "Delete Generated File" buttons
+
+### Why do I need to manually generate the first time?
+
+Starting from v0.1.4, auto-generation only works after initial manual generation:
+- **Control**: You decide when to create new files
+- **Safety**: Prevents accidental file creation
+- **Tracking**: Sets up proper file tracking for auto-updates
+
 ### What's the difference between tags and values?
 
 - **Tags**: Boolean flags (present or not). Example: `Player`, `Dead`, `Flying`
