@@ -19,14 +19,6 @@ The [Atomic Framework](https://github.com/StarKRE22/Atomic) is a game developmen
 - **Type Safety**: Full IntelliSense and compile-time checking
 - **Productivity**: Automatic regeneration on changes
 
-### How does this relate to ECS (Entity Component Systems)?
-
-While the Atomic Framework shares some concepts with ECS (entities, components), it's a distinct approach that emphasizes:
-- Reactive properties instead of systems
-- Static extension methods instead of system updates
-- Procedural paradigm for interactions
-- Behaviour activation/deactivation patterns
-
 ### Is the plugin free?
 
 Yes, the Atomic Plugin is open-source and free to use under the MIT license.
