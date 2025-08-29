@@ -2,13 +2,14 @@
 
 Welcome to the Atomic Plugin documentation for JetBrains Rider!
 
-## 🎉 Latest Release: v0.1.5
+## 🎉 Latest Release: v0.1.6
 
-**New UI Features:**
-- 📊 **Editor Notification Panel** - Visual generation controls at the top of .atomic files
-- 🔘 **Generate/Regenerate Buttons** - One-click code generation
-- 📂 **Quick File Actions** - Open or delete generated files directly
-- ℹ️ **Status Information** - Clear auto-generation status display
+**Plugin Settings & Enhanced Notifications:**
+- ⚙️ **Complete Settings UI** - Access from File → Settings → Tools → Atomic Plugin
+- 🎚️ **Visual Debounce Slider** - Configure auto-generation delay with real-time preview
+- 📊 **Smart Notifications** - Dynamic status based on auto-generation settings
+- 🔗 **Quick Settings Link** - Jump to settings when auto-generation is disabled
+- 📚 **Built-in References** - Keyboard shortcuts and example files in settings panel
 
 [View full changelog →](https://github.com/Prylor/atomic-rider-plugin/releases)
 
@@ -114,4 +115,4 @@ This project is licensed under the MIT License.
 
 ---
 
-**Version**: 0.1.5 | **Author**: Iaroslav Sarchuk | **Compatibility**: Rider 2025.1+
+**Version**: 0.1.6 | **Author**: Iaroslav Sarchuk | **Compatibility**: Rider 2025.1+
